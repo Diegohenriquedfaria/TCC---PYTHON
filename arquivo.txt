@@ -1,0 +1,90 @@
+ARQUIVO1 = "arquivo1.txt"
+
+def salvar_dados2(dados2):
+   
+    with open(ARQUIVO1, 'w') as arquivo:
+        for funcionario_empresa in dados2:
+            linha2 = f"{funcionario_empresa['nome']},{funcionario_empresa['telefone']},{funcionario_empresa['endereço']},{funcionario_empresa['cargo_trabalhista']},{funcionario_empresa['salario']},{funcionario_empresa['carga_horaria']}\n"
+            arquivo.write(linha2)
+
+def carregar_dados2():
+    
+    try:
+        with open(ARQUIVO1, 'r') as arquivo:
+            dados2 = []
+            for linha2 in arquivo:
+                nome, telefone, endereco, cargo_trabalhista, salario, carga_horaria = linha2.strip().split(',')
+                dados2.append({
+                    'nome': nome,
+                    'telefone': int(telefone),
+                    'endereço': endereco,
+                    'cargo_trabalhista': cargo_trabalhista,
+                    'salario': float(salario),
+                    'carga_horaria': carga_horaria
+                })
+            return dados2
+    except FileNotFoundError:
+        return []
+
+def cadastrar_funcionario_empresa(dados2):
+    
+    while True:
+        try:
+            nome = input('Digite o nome do funcionário: ')
+            telefone = int(input('Digite o telefone do funcionário (somente números): '))
+            endereco = input('Digite o endereço do funcionário: ')
+            cargo_trabalhista = input('Digite o cargo do funcionário: ')
+            salario = float(input('Digite o salário do funcionário: '))
+            carga_horaria = input('Digite a carga horária do funcionário: ')
+            break
+        except ValueError:
+            print("Erro: Certifique-se de digitar os valores corretamente (telefone e salário devem ser números).")
+    
+    dados2.append({
+        'nome': nome,
+        'telefone': telefone,
+        'endereço': endereco,
+        'cargo_trabalhista': cargo_trabalhista,
+        'salario': salario,
+        'carga_horaria': carga_horaria
+    })
+    salvar_dados2(dados2)
+    print(f"Funcionário '{nome}' cadastrado com sucesso!")
+
+def exibir_funcionario_empresa(dados2):
+    
+    if not dados2:
+        print('Nenhum funcionário cadastrado.')
+        return
+    
+    print('\n=== Funcionários da Empresa ===')
+    for i, funcionario_empresa in enumerate(dados2, 1):
+        print(f"\nFuncionário {i}:")
+        print(f"  Nome: {funcionario_empresa['nome']}")
+        print(f"  Telefone: {funcionario_empresa['telefone']}")
+        print(f"  Endereço: {funcionario_empresa['endereço']}")
+        print(f"  Cargo: {funcionario_empresa['cargo_trabalhista']}")
+        print(f"  Salário: R${funcionario_empresa['salario']:.2f}")
+        print(f"  Carga Horária: {funcionario_empresa['carga_horaria']}")
+
+def menu():
+    
+    dados2 = carregar_dados2()
+    while True:
+        print("\n=== Sistema de Gerenciamento de Funcionários ===")
+        print("1. Cadastrar Funcionário")
+        print("2. Exibir Funcionários")
+        print("3. Sair")
+        opcao = input("Escolha uma opção: ")
+        if opcao == '1':
+            cadastrar_funcionario_empresa(dados2)
+        elif opcao == '2':
+            exibir_funcionario_empresa(dados2)
+        elif opcao == '3':
+            print("Saindo do sistema...")
+            break
+        else:
+            print("Opção inválida! Tente novamente.")
+
+menu()
+
